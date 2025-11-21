@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://supnum.com/livre"
+           targetNamespace="http://supnum.com/livre"
+           elementFormDefault="qualified">
+
+    <!-- Type Livre -->
+    <xs:complexType name="Livre">
+        <xs:sequence>
+            <xs:element name="isbn" type="xs:string"/>
+            <xs:element name="titre" type="xs:string"/>
+            <xs:element name="auteur" type="xs:string"/>
+            <xs:element name="anneePublication" type="xs:int"/>
+            <xs:element name="disponible" type="xs:boolean"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Requête GetLivre -->
+    <xs:element name="GetLivreRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="isbn" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Réponse GetLivre -->
+    <xs:element name="GetLivreResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="livre" type="tns:Livre"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Requête GetAllLivres -->
+    <xs:element name="GetAllLivresRequest">
+        <xs:complexType>
+            <xs:sequence/>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Réponse GetAllLivres -->
+    <xs:element name="GetAllLivresResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="livre" type="tns:Livre" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Requête AddLivre -->
+    <xs:element name="AddLivreRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="livre" type="tns:Livre"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Réponse AddLivre -->
+    <xs:element name="AddLivreResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="livre" type="tns:Livre"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Requête DeleteLivre -->
+    <xs:element name="DeleteLivreRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="isbn" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Réponse DeleteLivre -->
+    <xs:element name="DeleteLivreResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="success" type="xs:boolean"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
